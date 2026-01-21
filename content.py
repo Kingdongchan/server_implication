@@ -47,8 +47,7 @@
 blank = []
 
 class desire_content:
-    def __init__(self, title, div_id, h1_id, h1_content, p_tag, p_content):
-        self.title = title
+    def __init__(self, div_id, h1_id, h1_content, p_tag, p_content):
         self.div_id = div_id
         self.h1_id = h1_id
         self.h1_content = h1_content
@@ -57,13 +56,13 @@ class desire_content:
         
     def dseire_content_maker(self):
         desire = f"""
-        <div id={self.title}>
-            <h1 id={self.div_id}>{self.h1_content}</h1>
+        <div id={self.div_id}>
+            <h1 id={self.h1_id}>{self.h1_content}</h1>
             <p class={self.p_tag}>{self.p_content}</p>
-        <div>
+        </div>
         """
         
-        blank.append(blank)
+        blank.append(desire)
         
 a = desire_content("fifth_content", "fifth_title", "1. 생리적욕구", "content", "안녕하세요")
 a.dseire_content_maker()
