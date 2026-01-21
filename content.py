@@ -67,4 +67,15 @@ class desire_content:
 a = desire_content("fifth_content", "fifth_title", "1. 생리적욕구", "content", "안녕하세요")
 a.dseire_content_maker()
 
-print(blank)
+html_content = "".join(blank)
+
+with open("index.html", "r", encoding="utf-8") as f:
+    temp = f.read()
+    
+final_html = temp.replace("{{CONTENT}}", html_content)
+
+with open("result.html", "w", encoding="utf-8") as f:
+    f.write(final_html)
+    
+    
+    
