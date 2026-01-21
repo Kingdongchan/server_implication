@@ -27,21 +27,45 @@
 #             </p>
 #         </div>
 
+# blank = []
+
+# def div_title(title):
+#     div_id = f"<div id={title}>"
+    
+#     blank.append(div_id)
+    
+# def h1_id(id, content):
+#     h1 = f"<h1 id={id}> {content}"
+    
+#     blank.append(h1)
+    
+# def p_classp(p_tag, content):
+#     p1 = f"<p class={p_tag}>{content}"
+    
+#     blank.append(p1)
+    
 blank = []
 
-def div_title(title):
-    div_id = f"<div id={title}>"
-    
-    blank.append(div_id)
-    
-def h1_id(id, content):
-    h1 = f"<h1 id={id}> {content}"
-    
-    blank.append(h1)
-    
-def p_classp(p_tag, content):
-    p1 = f"<p class={p_tag}>{content}"
-    
-    blank.append(p1)
-    
-    
+class desire_content:
+    def __init__(self, title, div_id, h1_id, h1_content, p_tag, p_content):
+        self.title = title
+        self.div_id = div_id
+        self.h1_id = h1_id
+        self.h1_content = h1_content
+        self.p_tag = p_tag
+        self.p_content = p_content
+        
+    def dseire_content_maker(self):
+        desire = f"""
+        <div id={self.title}>
+            <h1 id={self.div_id}>{self.h1_content}</h1>
+            <p class={self.p_tag}>{self.p_content}</p>
+        <div>
+        """
+        
+        blank.append(blank)
+        
+a = desire_content("fifth_content", "fifth_title", "1. 생리적욕구", "content", "안녕하세요")
+a.dseire_content_maker()
+
+print(blank)
