@@ -49,4 +49,13 @@ class desire:
         
 a = desire("first", "desire", "#first_content", "자아 \n 실현 욕구")
 a.triangle_title()
-print(blank)
+
+html_content = "".join(blank)
+
+with open("index.html", "r", encoding="utf-8") as f:
+    temp = f.read()
+    
+final_html = temp.replace("{{TITLE_CONTENT}}", html_content)
+
+with open("result.html", "w", encoding="utf-8") as f:
+    f.write(final_html)
