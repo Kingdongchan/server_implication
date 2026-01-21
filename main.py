@@ -21,8 +21,8 @@ class desire:
         """
         
         blank.append(title)
-        
-        
+
+
 first = desire("first", "desire", "#first_content", "자아 실현 욕구")
 second = desire("second", "desire", "#second_content", "존경 욕구")
 third = desire("thrid", "desire", "#third_content", "소속감와 애정욕구")
@@ -34,6 +34,7 @@ second.triangle_title()
 third.triangle_title()
 fourth.triangle_title()
 fifth.triangle_title()
+        
 
 html_content = "".join(blank)
 
@@ -44,6 +45,9 @@ final_html = temp.replace("{{TITLE_CONTENT}}", html_content).replace("{{CONTENT}
 
 with open("result.html", "w", encoding="utf-8") as f:
     f.write(final_html)
+
+
+
 
 #  <div id="first" class="desire">
 #     <a href ="#first_content">
