@@ -7,7 +7,7 @@ class sever_box:
         
     def server_path(self):
         if self.path == self.html:
-            self.send_reponse(200)
+            self.send_response(200)
             
             self.send_header(self.content_type, f"{self.type}; charset=utf-8")
             self.end_header
