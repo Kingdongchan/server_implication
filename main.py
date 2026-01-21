@@ -29,7 +29,7 @@ blank = []
 
 
 class desire:
-    def title_disre(self, id_div, class_div, href_desire, content):
+    def __init__(self, id_div, class_div, href_desire, content):
         self.id_div = id_div
         self.class_div = class_div
         self.href_desire = href_desire
@@ -39,7 +39,14 @@ class desire:
         title = f"""
         <div id={self.id_div} class={self.class_div}>
             <a href {self.href_desire}>
-                <h1>{self.contnet}</h1>
+                <h1>{self.content}</h1>
             </a>
         </div>
         """
+        
+        blank.append(title)
+        
+        
+a = desire("first", "desire", "#first_content", "자아 \n 실현 욕구")
+a.triangle_title()
+print(blank)
