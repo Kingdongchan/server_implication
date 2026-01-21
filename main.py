@@ -7,10 +7,11 @@
 blank = []
 
 
-def div_disre(id_div, class_div):
+def div_desire(id_div, class_div):
     div = f"<div id={id_div} class={class_div}> "
     
     blank.append(div)
     
-div_disre("first", "disire")
-print(blank)
+def href_desire(href_desire):
+    href= f"<a href = {href_desire}>"
+    
