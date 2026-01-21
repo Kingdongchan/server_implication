@@ -14,7 +14,7 @@ class desire:
     def triangle_title(self):
         title = f"""
         <div id={self.id_div} class={self.class_div}>
-            <a href {self.href_desire}>
+            <a href ={self.href_desire}>
                 <h1>{self.content}</h1>
             </a>
         </div>
