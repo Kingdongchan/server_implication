@@ -22,4 +22,7 @@ def content_desire(content):
     
     blank.append(h1)
     
-
+def column ():
+    col = "\n"
+    
+    blank.append(col)
