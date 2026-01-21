@@ -22,18 +22,18 @@ class desire:
         
         blank.append(title)
 
+word ={"first" : desire("first", "desire", "#first_content", "자아 실현 욕구"),
+    "second" : desire("second", "desire", "#second_content", "존경 욕구"),
+    "third" : desire("thrid", "desire", "#third_content", "소속감와 애정욕구"),
+    "fourth" : desire("fourth", "desire", "#fourth_content", "안전 욕구"),
+    "fifth" : desire("fifth", "desire", "#fifth_content", "생리적 욕구")}
 
-first = desire("first", "desire", "#first_content", "자아 실현 욕구")
-second = desire("second", "desire", "#second_content", "존경 욕구")
-third = desire("thrid", "desire", "#third_content", "소속감와 애정욕구")
-fourth = desire("fourth", "desire", "#fourth_content", "안전 욕구")
-fifth = desire("fifth", "desire", "#fifth_content", "생리적 욕구")
+keys = list(word.keys())
 
-first.triangle_title()
-second.triangle_title()
-third.triangle_title()
-fourth.triangle_title()
-fifth.triangle_title()
+for i in range(len(keys)):
+    key_name = keys[i]
+    taget_obj = word[key_name]
+    taget_obj.triangle_title()
         
 
 html_content = "".join(blank)
@@ -74,3 +74,9 @@ with open("result.html", "w", encoding="utf-8") as f:
 #     col = "\n"
     
 #     blank.append(col)
+    
+# first.triangle_title()
+# second.triangle_title()
+# third.triangle_title()
+# fourth.triangle_title()
+# fifth.triangle_title()

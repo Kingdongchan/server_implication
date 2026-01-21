@@ -1,0 +1,57 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* 전체 틀 만들기 */
+#container{
+    display: flex;
+    height: 100vh;
+}
+
+/* 삼각형 만들기 */
+#triangle{
+    display: flex;
+    flex-direction: column;
+    width: 1000px;
+    height: 700px;
+    background-color: lightgray;
+    clip-path: polygon(50% 0%,0% 100%,100% 100%);
+    
+
+}
+
+.desire{
+    display: flex;
+    flex: 1;
+    border-bottom: 1px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+#first{
+    margin-top: 10px;
+    background-color: rgb(213, 213, 149);
+}
+
+#second{
+    background-color:  plum;
+}
+
+#third{
+    background-color: rgb(157, 157, 209);
+}
+
+#fourth{
+    background-color: rgb(168, 218, 168);
+}
+#fifth{
+    background-color: rgb(236, 187, 187);
+}
+
+.content{
+    font-size: 25px;
+    line-height: 1.5;
+    margin-bottom: 200px;
+}
