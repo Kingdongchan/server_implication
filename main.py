@@ -1,4 +1,4 @@
-import content as con
+import html_content.content as con
 
 blank = []
 type = con.html_content_blank
@@ -22,7 +22,7 @@ class desire:
         
         blank.append(title)
 
-word ={"first" : desire("first", "desire", "#first_content", "자아 실현 욕구"),
+word ={"first" : desire("first", "desire", "#first_content", "자아 <br>실현 욕구"),
     "second" : desire("second", "desire", "#second_content", "존경 욕구"),
     "third" : desire("thrid", "desire", "#third_content", "소속감와 애정욕구"),
     "fourth" : desire("fourth", "desire", "#fourth_content", "안전 욕구"),
