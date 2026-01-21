@@ -27,3 +27,21 @@
 #             </p>
 #         </div>
 
+blank = []
+
+def div_title(title):
+    div_id = f"<div id={title}>"
+    
+    blank.append(div_id)
+    
+def h1_id(id, content):
+    h1 = f"<h1 id={id}> {content}"
+    
+    blank.append(h1)
+    
+def p_classp(p_tag, content):
+    p1 = f"<p class={p_tag}>{content}"
+    
+    blank.append(p1)
+    
+    
