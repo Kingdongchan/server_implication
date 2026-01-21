@@ -4,18 +4,18 @@ class sever_box:
         self.type = type
         self.file = file
         
-    def server_path(self):
-        if self.path == self.html:
-            self.send_response(200)
+    def server_path(self,handler):
+        if handler.path == self.html:
+            handler.send_response(200)
             
-            self.send_header("content-type", f"{self.type}; charset=utf-8")
-            self.end_header
+            handler.send_header("content-type", f"{self.type}; charset=utf-8")
+            handler.end_headers()
             
-            with open(self.file) as f:
+            with open(self.file, "rb") as f:
                 content = f.read()
                 
-                self.wfile.write(content.encode("urt-8"))
-        
+                handler.wfile.write(content)
+
 # if self.path == "/result.html":                
 #     self.send_response(200)
 #     self.send_header("content-type", "text/html; charset=utf-8")
