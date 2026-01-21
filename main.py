@@ -13,5 +13,13 @@ def div_desire(id_div, class_div):
     blank.append(div)
     
 def href_desire(href_desire):
-    href= f"<a href = {href_desire}>"
+    href= f"< href = {href_desire}>"
     
+    blank.append(href)
+        
+def content_desire(content):
+    h1= f"<h1>{content}<h1>"
+    
+    blank.append(h1)
+    
+
