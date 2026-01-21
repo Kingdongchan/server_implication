@@ -3,7 +3,7 @@
 #             <p class="content"><br>
 #             </p>
 #         </div>
-
+\
 #         <div id="fourth_content">
 #             <h1 id="fourth_title">2. 안전 욕구</h1>
 #             <p class="content"><br>
@@ -44,7 +44,7 @@
     
 #     blank.append(p1)
     
-blank = []
+desire_blank = []
 
 class desire_content:
     def __init__(self, div_id, h1_id, h1_content, p_tag, p_content):
@@ -62,20 +62,20 @@ class desire_content:
         </div>
         """
         
-        blank.append(desire)
+        desire_blank.append(desire)
         
-a = desire_content("fifth_content", "fifth_title", "1. 생리적욕구", "content", "안녕하세요")
-a.dseire_content_maker()
+first = desire_content("fifth_content", "fifth_title", "1. 생리적욕구", "content", "안녕하세요")
+first.dseire_content_maker()
 
-html_content = "".join(blank)
+html_content_blank = "".join(desire_blank)
 
-with open("index.html", "r", encoding="utf-8") as f:
-    temp = f.read()
+# with open("index.html", "r", encoding="utf-8") as f:
+#     temp = f.read()
     
-final_html = temp.replace("{{CONTENT}}", html_content)
+# final_html = temp.replace("{{CONTENT}}", html_content)
 
-with open("result.html", "w", encoding="utf-8") as f:
-    f.write(final_html)
+# with open("result.html", "w", encoding="utf-8") as f:
+#     f.write(final_html)
     
     
-    
+#     ㅎ

@@ -1,3 +1,5 @@
+import content as con
+
 #  <div id="first" class="desire">
 #     <a href ="#first_content">
 #         <h1>자아<br>실현 욕구</h1>
@@ -5,7 +7,7 @@
 # </div>
 
 blank = []
-
+type = con.html_desire_blank
 
 # def div_desire(id_div, class_div):
 #     div = f"<div id={id_div} class={class_div}> "
@@ -55,7 +57,7 @@ html_content = "".join(blank)
 with open("index.html", "r", encoding="utf-8") as f:
     temp = f.read()
     
-final_html = temp.replace("{{TITLE_CONTENT}}", html_content)
+final_html = temp.replace("{{TITLE_CONTENT}}", html_content).replace("{{CONTENT}}", type)
 
 with open("result.html", "w", encoding="utf-8") as f:
     f.write(final_html)
