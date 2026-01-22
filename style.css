@@ -8,6 +8,13 @@
     display: flex;
     height: 100vh;
     align-content: flex-start;
+    flex-direction: column;
+
+}
+
+#main_title{
+    text-align: center;
+    font-size: 80px;
 }
 
 
@@ -15,6 +22,7 @@
 #triangle{
     display: flex;
     flex-direction: column;
+    margin: 0 auto;
     width: 1000px;
     height: 700px;
     background-color: lightgray;
@@ -95,7 +103,7 @@
 }
 
 .input_btn{
-    width:15xw0px;
+    width:150px;
 }
 
 .input{
