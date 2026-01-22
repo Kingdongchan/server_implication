@@ -10,15 +10,17 @@
         
         
 post =""" 
-        <div class = "board">
+        <div class = "board" id="board_loca">
             <label class="board_title">자신의 생각을 입력하세요</label>
             <div>
             
             <div class ="input">
-            <form action="localhost:8000" method="POST" class="input">
-                <input type="text" class = input_board>
+            <form action="/" method="POST" class="input">
+                <input type="text" name="board_type" class = "input_board">
                 <button class="input_btn">게시</button>
             </form>
-            </div>    
+            <div class="list">
+                {item}
+            </div>
         </div>
         """

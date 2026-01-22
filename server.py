@@ -11,7 +11,7 @@ class server_maker(BaseHTTPRequestHandler):
         ]
         
         for i in group:
-            i.server_path(self)
+            i.server_path(self, blank)
     
     def do_POST(self):
         content_length = int(self.headers.get("Content-Length", 0))
@@ -25,13 +25,13 @@ class server_maker(BaseHTTPRequestHandler):
         blank.append(real_data)
         
         self.send_response(303)
-        self.send_header("Location", "/result.html")
+        self.send_header("Location", "/result.html#board_loca")
         self.end_headers()
         
 server = HTTPServer(("",8000), server_maker)
 
 print("http://localhost:8000/result.html")
-
+## id가 경로가 되는구나....
 try:
     server.serve_forever()
 except:
