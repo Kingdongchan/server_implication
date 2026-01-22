@@ -68,13 +68,10 @@
 }
 
 .board{
+    display: flex;
     width: 700px;
     height: 600px;
     border: 2px solid black;
-}
+    justify-content: center;
 
-#board_title{
-    align-items: center;
-    border: 2px solid black;
-    
 }
