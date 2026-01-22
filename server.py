@@ -22,6 +22,8 @@ class server_maker(BaseHTTPRequestHandler):
         value = raw_data.split('=')[1]
         real_data = unquote(value)
         
+        real_data = unquote(value).replace('+', ' ')
+        
         blank.append(real_data)
         
         self.send_response(303)
