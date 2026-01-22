@@ -22,11 +22,11 @@ class desire:
         
         blank.append(title)
 
-word ={"first" : desire("first", "desire", "#first_content", "자아 <br>실현 욕구"),
-    "second" : desire("second", "desire", "#second_content", "존경 욕구"),
-    "third" : desire("thrid", "desire", "#third_content", "소속감와 애정욕구"),
-    "fourth" : desire("fourth", "desire", "#fourth_content", "안전 욕구"),
-    "fifth" : desire("fifth", "desire", "#fifth_content", "생리적 욕구")}
+word ={"first" : desire("first", "desire", "#first_title", "자아 <br>실현 욕구"),
+    "second" : desire("second", "desire", "#second_title", "존경 욕구"),
+    "third" : desire("thrid", "desire", "#third_title", "소속감와 애정욕구"),
+    "fourth" : desire("fourth", "desire", "#fourth_title", "안전 욕구"),
+    "fifth" : desire("fifth", "desire", "#fifth_title", "생리적 욕구")}
 
 keys = list(word.keys())
 
