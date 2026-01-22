@@ -83,6 +83,7 @@
     height: 600px;
     border: 2px solid black;
     flex-direction: column;
+    margin: 0 auto;
  
 
 }
