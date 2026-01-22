@@ -55,11 +55,13 @@
     font-size: 25px;
     line-height: 1.5;
     margin-bottom: 500px;
-    
+    margin:40px;
+    padding :50px;    
 }
 
 .de_content{
-    border:  5px solid rgb(128, 117, 117);
+    border :  5px solid rgb(128, 117, 117);
+    text-align: center;
 }
 
 #title{
@@ -72,6 +74,46 @@
     width: 700px;
     height: 600px;
     border: 2px solid black;
-    justify-content: center;
+    flex-direction: column;
+ 
 
 }
+.board_title{
+    display: block;
+    text-align: center;
+    border: 1px solid black;
+    padding: 10px;
+    margin: 10px;
+    background-color: #f0f0f0;
+}
+
+.input_board{
+    flex:1;
+    border-left: none;
+    border-bottom: none;
+    height: 30px;
+}
+
+.input_btn{
+    width:15xw0px;
+}
+
+.input{
+    display: flex;
+    margin-top: auto;
+    width: 100%;
+}
+
+/* .dark_mode{
+    display:none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.close_bnt{
+    position: absolute;
+    right: 20px; top: 15px;
+    font-size: 28px;
+} */

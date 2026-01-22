@@ -4,7 +4,7 @@ class sever_box:
         self.type = type
         self.file = file
         
-    def server_path(self,handler):
+    def server_path(self, handler):
         if handler.path == self.html:
             handler.send_response(200)
             

@@ -1,6 +1,8 @@
 import html_content.content as con
+import html_content.post as pst
 
 blank = []
+
 type = con.html_content_blank
 
 
@@ -40,8 +42,8 @@ html_content = "".join(blank)
 
 with open("index.html", "r", encoding="utf-8") as f:
     temp = f.read()
+final_html = temp.replace("{{TITLE_CONTENT}}", html_content).replace("{{CONTENT}}", type).replace("{{POST}}", pst.post)
     
-final_html = temp.replace("{{TITLE_CONTENT}}", html_content).replace("{{CONTENT}}", type)
 
 with open("result.html", "w", encoding="utf-8") as f:
     f.write(final_html)
