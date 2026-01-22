@@ -4,18 +4,35 @@ class sever_box:
         self.type = type
         self.file = file
         
-    def server_path(self, handler):
+    def server_path(self, handler, blank):
         if handler.path == self.html:
             handler.send_response(200)
             
             handler.send_header("content-type", f"{self.type}; charset=utf-8")
             handler.end_headers()
             
-            with open(self.file, "rb") as f:
-                content = f.read()
+            if self.type != "text/html":
                 
-                handler.wfile.write(content)
-
+                with open(self.file, "rb") as f:
+                    content = f.read()
+                    
+                    handler.wfile.write(content)
+            else:
+                
+                with open(self.file, "r", encoding="utf-8") as f:
+                    content = f.read()
+                
+                items_html = ""
+                
+                if blank:
+                    for item in blank:
+                        items_html = items_html + f'<div class="post_item">{item}</div>'
+                else:
+                    items_html = ""
+                
+                real_content = content.replace("{items}", items_html)
+                handler.wfile.write(real_content.encode('utf-8'))
+                
 # if self.path == "/result.html":                
 #     self.send_response(200)
 #     self.send_header("content-type", "text/html; charset=utf-8")
