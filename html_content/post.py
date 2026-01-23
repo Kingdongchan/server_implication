@@ -25,5 +25,6 @@ post ="""
                     <button class="input_btn">게시</button>
                 </form>
             </div>
+        </div>
         """
 
