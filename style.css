@@ -117,3 +117,39 @@
     flex:1;
     padding:10px;
 }
+
+.container{
+    display:flex;
+
+}
+
+.link_box{
+    border: 2px solid black;
+    width: 500px;
+    height: 500px;
+}
+
+.title_input{
+    margin:1px;
+    width:200px;
+    height: 20px;
+}
+
+.content_input{
+    margin: 1px;
+    width: 200px;
+    height: 50px;
+}
+
+.save_bnt{
+    margin: 1px;
+    height:30px;
+}
+
+.title_lable{
+    margin: 2px;
+}
+
+.label{
+    margin:2px;
+}

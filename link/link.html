@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <link rel="stylesheet" href="link_style.css">
+        <link rel="stylesheet" href="link.link_style.css">
     </head>
 
     <body>
@@ -14,9 +14,28 @@
             <div class="container">
                 <span class="label">제목: </span> <input class="title_input" placeholder="제목">
                 <span class="label">내용: </span> <input class="content_input" placeholder="내용">
-                <button class="save_bnt">게시</button>
+                <button class="save_bnt" onclick="board_link()">게시</button>
             </div>
+            
+            <script>
+                function board_link(){
+                    const title = document.getElementById("title_input")
+                    const content = document.getAnimations("content_input")
+                    
+                    if (title == ""){
+                        alert("제목을 입력해주십시오.")
+                    }
+                    else{
+                        const link_html = `<div class="link_item"> <a href="http://localhost:8000/result.html" target="_blank">${title}</a></div>`;
+                    }
 
+                    const boxin = document.getElementById("link_box")
+                    boxin.innerHTML += link_html
+
+                    document.getElementById('titleInput').value = "";
+                    document.getElementById('urlInput').value = "";
+                }
+            </script>
         </div>
     </body>
 </html>

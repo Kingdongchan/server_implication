@@ -2,6 +2,7 @@ from http.server import HTTPServer, BaseHTTPRequestHandler
 import path.path as path  
 
 blank = []
+link_blank = []
 
 class server_maker(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -30,6 +31,11 @@ class server_maker(BaseHTTPRequestHandler):
         self.send_header("Location", "/result.html#board_loca")
         self.end_headers()
         
+        #do_POST의 이유 
+            # 보이지 않는 몸체
+            #do_GET으로 만들 수는 있지만 중복생성이 되지 않음. 
+            # 오류가 날 수 도 있음
+            
 server = HTTPServer(("",8000), server_maker)
 
 print("http://localhost:8000/result.html")
