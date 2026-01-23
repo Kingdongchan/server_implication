@@ -1,0 +1,11 @@
+.container{
+    display:flex;
+    width:800px;
+    height:800px;
+    background-color: lightgray;
+}
+
+.content_input{
+    width: 100px;
+    height: 100px;
+}
