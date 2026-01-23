@@ -2,6 +2,7 @@ from http.server import HTTPServer, BaseHTTPRequestHandler
 import path.path as path  
 
 blank = []
+link_blank = []
 
 class server_maker(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -29,6 +30,10 @@ class server_maker(BaseHTTPRequestHandler):
         self.send_response(303)
         self.send_header("Location", "/result.html#board_loca")
         self.end_headers()
+<<<<<<< HEAD
+=======
+        
+>>>>>>> divide
         #do_POST의 이유 
             # 보이지 않는 몸체
             #do_GET으로 만들 수는 있지만 중복생성이 되지 않음. 
