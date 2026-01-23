@@ -11,7 +11,7 @@ class server_maker(BaseHTTPRequestHandler):
         ]
         
         for i in group:
-            i.server_path(self)
+            i.server_path(self, blank)
     
     def do_POST(self):
         content_length = int(self.headers.get("Content-Length", 0))
@@ -22,16 +22,22 @@ class server_maker(BaseHTTPRequestHandler):
         value = raw_data.split('=')[1]
         real_data = unquote(value)
         
+        real_data = unquote(value).replace('+', ' ')
+        
         blank.append(real_data)
         
         self.send_response(303)
-        self.send_header("Location", "/result.html")
+        self.send_header("Location", "/result.html#board_loca")
         self.end_headers()
-        
+        #do_POST의 이유 
+            # 보이지 않는 몸체
+            #do_GET으로 만들 수는 있지만 중복생성이 되지 않음. 
+            # 오류가 날 수 도 있음
+            
 server = HTTPServer(("",8000), server_maker)
 
 print("http://localhost:8000/result.html")
-
+## id가 경로가 되는구나....
 try:
     server.serve_forever()
 except:
