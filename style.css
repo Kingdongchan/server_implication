@@ -31,18 +31,20 @@
     
 }
 
-.desire{
+.desire {
     display: flex;
     flex: 1;
     border-bottom: 1px;
     align-items: center;
     justify-content: center;
     text-align: center;
+    text-decoration: none;
 }
 
 #first{
     margin-top: 10px;
     background-color: rgb(213, 213, 149);
+    
 }
 
 #second{
@@ -142,9 +144,8 @@
     justify-content: center;
     align-items: center;
     text-align: center;
-    width: 100%;
-    font-size: 20px;
-
+    text-decoration: none;
+    text-decoration: none;
 }
 
 /* 

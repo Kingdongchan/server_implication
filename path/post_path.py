@@ -1,13 +1,13 @@
-class post_server_bos:
+class post_server_box:
     def __init__(self, blank, content_type, location):
         self.blank = blank
         self.content_type = content_type
         self.location = location
         
     def post_sever_pash(self, handler):
-        content_length = int(self.headers.get("Content-Length", 0))
+        content_length = int(handler.headers.get("Content-Length", 0))
         
-        raw_data = self.rfile.read(content_length).decode('utf-8')
+        raw_data = handler.rfile.read(content_length).decode('utf-8')
         
         from urllib.parse import unquote
         value = raw_data.split('=')[1]
@@ -16,7 +16,7 @@ class post_server_bos:
         
         real_data = unquote(value).replace('+', ' ')
         
-        f"{self.blank}".append(real_data)
+        self.blank.append(real_data)
         
         handler.send_response(303)
         handler.send_header(f"{self.content_type}", f"{self.location}")

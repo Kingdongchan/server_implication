@@ -26,7 +26,7 @@ class post:
         """
         blank.append(board_post)
 
-result = post("board", "board_loca", "input_btn", "item_space")
+result = post("de_content", "board_loca", "input_btn", "item_space")
 result.post_mk()
 
 result_post = "".join(blank)
