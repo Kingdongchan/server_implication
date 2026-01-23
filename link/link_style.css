@@ -8,3 +8,28 @@
     width: 500px;
     height: 500px;
 }
+
+.title_input{
+    margin:10px;
+    width:200px;
+    height: 20px;
+}
+
+.content_input{
+    margin: 10px;
+    width: 200px;
+    height: 50px;
+}
+
+.save_bnt{
+    margin: 10px;
+    height:30px;
+}
+
+.title_lable{
+    margin: 10px;
+}
+
+.label{
+    margin:10px;
+}
