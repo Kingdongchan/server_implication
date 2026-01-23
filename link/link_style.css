@@ -10,26 +10,26 @@
 }
 
 .title_input{
-    margin:10px;
+    margin:1px;
     width:200px;
     height: 20px;
 }
 
 .content_input{
-    margin: 10px;
+    margin: 1px;
     width: 200px;
     height: 50px;
 }
 
 .save_bnt{
-    margin: 10px;
+    margin: 1px;
     height:30px;
 }
 
 .title_lable{
-    margin: 10px;
+    margin: 2px;
 }
 
 .label{
-    margin:10px;
+    margin:2px;
 }
