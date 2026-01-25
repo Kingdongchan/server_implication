@@ -11,27 +11,12 @@ class server_maker(BaseHTTPRequestHandler):
             path.sever_box("/style.css", "text/css", "style.css"),
         ]
         
-        links_html = ""
-            
-        for title in link.keys():
-            from urllib.parse import quote
-            encoded_title = quote(title)
-                
-            links_html += f'<div class="link_item"><a href="/result.html?title={encoded_title}">{title}</a></div>\n'
-            
-            final_content = content.replace(
-                '<div id="id_link_box" class="link_box">', 
-                f'<div id="id_link_box" class="link_box">{links_html}'
-            )
-                    
-            self.wfile.write(final_content.encode("utf-8"))
-            
         for i in group:
-            i.server_path(self, blank)
-            
+            i.server_path(self, blank, link)
+        
         if self.path.startswith("/result.html?title="):
             from urllib.parse import urlparse, parse_qs
-        
+
             parsed = urlparse(self.path)
             query = parse_qs(parsed.query)
 
@@ -47,20 +32,24 @@ class server_maker(BaseHTTPRequestHandler):
             <html>
                 <head><meta charset="utf-8"></head>
                 <body>
-                 <h1>제목: {title}</h1>
+                    <h1>제목: {title}</h1>
                     <br>
                     <p>내용: {content}</p>
                 </body>
             </html>
             """
             self.wfile.write(new_page.encode("utf-8"))
-
+    
     def do_POST(self):
-        board = pst_path.post_server_box(blank, "Location", "/result.html#board_loca")
-        board.post_sever_pash(self)
         
-        link_board = pst_path.post_server_box(link, "Location", "/index.html")
-        link_board.post_server_maker(self)
+        content_length = int(self.headers.get("Content-Length", 0))
+        data = self.rfile.read(content_length).decode("utf-8")
+        
+        board = pst_path.post_server_box(blank, "Location", "/result.html#board_loca")
+        board.post_sever_pash(self, data)
+        
+        link_board = pst_path.post_server_box(link, "Location", "/result.html")
+        link_board.post_server_link(self, data)
         
 server = HTTPServer(("",8000), server_maker) 
 

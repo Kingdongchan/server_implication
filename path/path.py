@@ -4,7 +4,7 @@ class sever_box:
         self.type = type
         self.file = file
         
-    def server_path(self, handler, blank):
+    def server_path(self, handler, blank, link):
         if handler.path == self.html:
             handler.send_response(200)
             
@@ -32,30 +32,19 @@ class sever_box:
                 
                 real_content = content.replace("{items}", items_html)
                 handler.wfile.write(real_content.encode('utf-8'))
+            
+                links_html = ""
                 
-# if self.path == "/result.html":                
-#     self.send_response(200)
-#     self.send_header("content-type", "text/html; charset=utf-8")
-#     self.end_headers()
-#     with open("theory.html") as t:
-#         content = t.read() 
-#         self.wfile.write(content.encode("utf-8"))
-# elif self.path == "/style.css":
-#     self.send_response(200)
-#      self.send_header("content-type", "text/css; charset=utf-8")
-#     self.end_headers()
-#     with open("style.css") as t:
-#         content = t.read() 
-#         self.wfile.write(content.encode("utf-8"))
-
-
-# def server_path (html):
-#     if self.path == html:
-
-# def server_responce (num):
-#     self.send_reponse(num)
-    
-# def content_type(content_type, type):
-#     self.send_header(content_type, type)
-#     self.end_header
-    
+                for title in link.keys():
+                    from urllib.parse import quote
+                    encoded_title = quote(title)
+                    
+                    links_html += f'<div class="link_item"><a href="/result.html?title={encoded_title}">{title}</a></div>\n'
+                
+                final_content = content.replace(
+                    '<div id="id_link_box" class="link_box">', 
+                    f'<div id="id_link_box" class="link_box">{links_html}'
+                )
+                        
+                self.wfile.write(final_content.encode("utf-8"))
+                

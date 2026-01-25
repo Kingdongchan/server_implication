@@ -4,13 +4,10 @@ class post_server_box:
         self.content_type = content_type
         self.location = location
         
-    def post_sever_pash(self, handler):
-        content_length = int(handler.headers.get("Content-Length", 0))
-        
-        raw_data = handler.rfile.read(content_length).decode('utf-8')
+    def post_sever_pash(self, handler, data):
         
         from urllib.parse import unquote
-        value = raw_data.split('=')[1]
+        value = data.split('=')[1]
         
         real_data = unquote(value)
         
@@ -21,21 +18,18 @@ class post_server_box:
         handler.send_response(303)
         handler.send_header(f"{self.content_type}", f"{self.location}")
         handler.end_headers()
+    
+    def post_server_link(self, handelr, data):
+       
+        from urllib.parse import parse_qs
+        real_data = parse_qs(data)
         
+        title = real_data.get("title",[" "])[0]
+        content = real_data.get("content", [" "])[0]
         
-# content_length = int(self.headers.get("Content-Length", 0))
+        self.blank[title] = content
         
-#         raw_data = self.rfile.read(content_length).decode('utf-8')
-        
-#         from urllib.parse import unquote
-#         value = raw_data.split('=')[1]
-#         real_data = unquote(value)
-        
-#         real_data = unquote(value).replace('+', ' ')
-        
-#         blank.append(real_data)
-        
-#         self.send_response(303)
-#         self.send_header("Location", "/result.html#board_loca")
-#         self.end_headers()
-        
+        handelr.send_response(303) 
+        handelr.send_header(f"{self.content_type}", f"{self.location}")
+        handelr.end_headers()
+            
