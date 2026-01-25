@@ -45,11 +45,13 @@ class server_maker(BaseHTTPRequestHandler):
         content_length = int(self.headers.get("Content-Length", 0))
         data = self.rfile.read(content_length).decode("utf-8")
         
-        board = pst_path.post_server_box(blank, "Location", "/result.html#board_loca")
-        board.post_sever_pash(self, data)
+        if "title=" in data:
+            link_board = pst_path.post_server_box(link, "Location", "/result.html")
+            link_board.post_server_link(self, data)
+        else:    
+            board = pst_path.post_server_box(blank, "Location", "/result.html#board_loca")
+            board.post_sever_pash(self, data)
         
-        link_board = pst_path.post_server_box(link, "Location", "/result.html")
-        link_board.post_server_link(self, data)
         
 server = HTTPServer(("",8000), server_maker) 
 
