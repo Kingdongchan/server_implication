@@ -6,40 +6,15 @@ link = {}
 
 class server_maker(BaseHTTPRequestHandler):
     def do_GET(self):
+        
         group = [
             path.sever_box("/result.html", "text/html", "result.html"),
-            path.sever_box("/style.css", "text/css", "style.css"),
+            path.sever_box("/style.css", "text/css", "style.css")   
         ]
         
         for i in group:
-            i.server_path(self, blank, link)
-        
-        if self.path.startswith("/result.html?title="):
-            from urllib.parse import urlparse, parse_qs
-
-            parsed = urlparse(self.path)
-            query = parse_qs(parsed.query)
-
-            title = query.get("title", [""])[0]
-            content = link.get(title)
+            i.server_path(self, blank)
             
-            self.send_response(200)
-            self.send_header("content-type", "text/html; charset=utf-8")
-            self.end_headers()
-            
-            new_page = f"""
-            <!DOCTYPE html>
-            <html>
-                <head><meta charset="utf-8"></head>
-                <body>
-                    <h1>제목: {title}</h1>
-                    <br>
-                    <p>내용: {content}</p>
-                </body>
-            </html>
-            """
-            self.wfile.write(new_page.encode("utf-8"))
-    
     def do_POST(self):
         
         content_length = int(self.headers.get("Content-Length", 0))

@@ -145,7 +145,6 @@
     align-items: center;
     text-align: center;
     text-decoration: none;
-    text-decoration: none;
 }
 .link_container{
     display:flex;
@@ -222,3 +221,7 @@
 #link_label{
     margin:2px;
 } 
+
+.prac_de_content{
+    justify-items: center;
+}

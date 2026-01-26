@@ -20,7 +20,7 @@ class post_server_box:
         handler.end_headers()
     
     def post_server_link(self, handelr, data):
-       
+        
         from urllib.parse import parse_qs
         real_data = parse_qs(data)
         
@@ -30,6 +30,5 @@ class post_server_box:
         self.blank[title] = content
         
         handelr.send_response(303) 
-        handelr.send_header(f"{self.content_type}", f"{self.location}")
+        handelr.send_header("Location", f"/index.html")
         handelr.end_headers()
-            

@@ -1,6 +1,6 @@
 import html_content.content as con
 import html_content.post as pst
-
+import html_content.link_post as lpst
 blank = []
 
 type = con.html_content_blank
@@ -42,7 +42,8 @@ html_content = "".join(blank)
 
 with open("index.html", "r", encoding="utf-8") as f:
     temp = f.read()
-final_html = temp.replace("{{TITLE_CONTENT}}", html_content).replace("{{CONTENT}}", type).replace("{{POST}}", pst.result_post)
+final_html = temp.replace("{{TITLE_CONTENT}}", html_content).replace("{{CONTENT}}", type).replace("{{POST}}", pst.result_post)\
+    .replace("{{LINKPOST}}", lpst.a)
     
 
 with open("result.html", "w", encoding="utf-8") as f:
